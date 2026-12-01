@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: streamview-analytics
+    runtime: python
+    plan: free
+    buildCommand: pip install dash plotly pandas numpy gunicorn
+    startCommand: gunicorn --chdir Dashboard Dashboard:server --workers 1 --timeout 120

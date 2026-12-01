@@ -18,7 +18,7 @@ from integracion import cargar_datos
 
 OUT = Path(__file__).resolve().parent.parent / "images"
 C_PELI, C_SERIE, C_VERDE, C_AZUL, C_JOYA, C_GRIS, C_TEXTO = (
-    "#E3A008", "#C62C60", "#1A864F", "#3B7DC6", "#6D28D9", "#B8BEC8", "#1F2937")
+    "#B7791F", "#C62C60", "#1A864F", "#3B7DC6", "#6D28D9", "#7A8494", "#1F2937")
 COLORES = {"Película": C_PELI, "Serie TV": C_SERIE}
 
 plt.rcParams.update({

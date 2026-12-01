@@ -81,10 +81,11 @@ def cargar_datos():
     # Valoración válida: 0 con 0 votos es ausencia de dato, no una nota.
     df["vote_valid"] = df["vote_average"].where(df["vote_count"] > 0)
 
-    # Joya oculta: bien valorada, con votos suficientes y popularidad bajo la mediana.
-    pop_mediana = df["popularity"].median()
+    # Joya oculta: bien valorada, con votos suficientes y popularidad bajo la mediana
+    # de SU PROPIO tipo (película o serie). Así no se comparan escalas distintas.
+    pop_mediana_tipo = df.groupby("tipo")["popularity"].transform("median")
     df["joya"] = (
-        (df["vote_valid"] >= 7.5) & (df["vote_count"] >= 100) & (df["popularity"] < pop_mediana)
+        (df["vote_valid"] >= 7.5) & (df["vote_count"] >= 100) & (df["popularity"] < pop_mediana_tipo)
     )
 
     df["generos"] = _a_lista(df["genres"], RELLENO_GENERO, GENEROS_ES)

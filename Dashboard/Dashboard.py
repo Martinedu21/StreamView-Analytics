@@ -3,8 +3,11 @@ StreamView Analytics - Panel para la Gerencia de Contenidos y Adquisición
 
 Ejecución (desde la raíz del proyecto):
     pip install -r requirements.txt
-    python dashboard/Dashboard.py
+    python Dashboard/Dashboard.py
 Luego abrir http://127.0.0.1:8050
+
+Publicación (Render u otro servicio compatible con gunicorn):
+    gunicorn --chdir Dashboard Dashboard:server
 
 Estructura: 3 páginas (pestañas), cada una asociada a una decisión de Contenidos:
   1. Panorama del catálogo      -> ¿Qué tenemos y qué nos falta?
@@ -13,6 +16,7 @@ Estructura: 3 páginas (pestañas), cada una asociada a una decisión de Conteni
 Filtros globales: tipo, género, país y año de estreno. Clic en una barra de
 género o país filtra el resto del tablero.
 """
+import os
 import sys
 from pathlib import Path
 
@@ -39,12 +43,12 @@ PAISES = sorted({p for lista in DF["paises"] for p in lista})
 # =====================================================================
 # 2. TEMA Y UTILIDADES
 # =====================================================================
-C_PELI = "#E3A008"
+C_PELI = "#B7791F"  # contraste 3,64:1 sobre blanco (antes #E3A008, 2,26:1)
 C_SERIE = "#C62C60"
 C_VERDE = "#1A864F"
 C_AZUL = "#3B7DC6"
 C_JOYA = "#6D28D9"
-C_GRIS = "#B8BEC8"
+C_GRIS = "#7A8494"  # contraste 3,78:1 sobre blanco (antes #B8BEC8, 1,87:1)
 C_TEXTO = "#1F2937"
 C_SUAVE = "#6B7280"
 C_BORDE = "#E5E7EB"
@@ -280,13 +284,16 @@ def kpi(id_, etiqueta, color, sub_id=None):
                                      "marginTop": "4px"}),
     ]
     if sub_id:
-        hijos.append(html.Div("", id=sub_id, style={"fontSize": "11px", "color": C_SUAVE, "marginTop": "2px"}))
+        hijos.append(html.Div("", id=sub_id, style={"fontSize": "12px", "color": C_SUAVE, "marginTop": "2px"}))
     return html.Div(hijos, style={**CARD, "flex": "1 1 170px", "textAlign": "center",
                                   "borderLeft": f"5px solid {color}", "padding": "14px 12px"})
 
 
 def grafico(id_, flex="1 1 480px"):
-    return html.Div(dcc.Graph(id=id_, config={"displayModeBar": False}),
+    return html.Div(dcc.Graph(id=id_, config={
+        "displayModeBar": True, "displaylogo": False,
+        "modeBarButtonsToRemove": ["lasso2d", "select2d", "autoScale2d"],
+        "toImageButtonOptions": {"format": "png", "filename": id_, "scale": 2}}),
                     style={**CARD, "flex": flex, "minWidth": "420px"})
 
 
@@ -299,16 +306,17 @@ def cabecera_pagina(decision, ayuda):
     return html.Div([
         html.Span("Decisión que facilita: ", style={"fontWeight": "700", "color": C_SERIE}),
         html.Span(decision, style={"fontWeight": "600", "color": C_TEXTO}),
-        html.Div(ayuda, style={"fontSize": "12px", "color": C_SUAVE, "marginTop": "4px"}),
+        html.Div(ayuda, style={"fontSize": "13px", "color": C_SUAVE, "marginTop": "4px"}),
     ], style={"margin": "16px 0", "padding": "10px 14px", "backgroundColor": "white",
               "borderLeft": f"4px solid {C_SERIE}", "borderRadius": "6px"})
 
 
 def nota(texto):
-    return html.Div(texto, style={"fontSize": "12px", "color": C_SUAVE, "margin": "0 0 16px 4px"})
+    return html.Div(texto, style={"fontSize": "13px", "color": C_SUAVE, "margin": "0 0 16px 4px"})
 
 
 app = Dash(__name__, title="StreamView Analytics · Panel de Contenidos")
+server = app.server  # punto de entrada WSGI para publicar con gunicorn
 
 app.layout = html.Div(style={"backgroundColor": C_FONDO, "padding": "28px", "fontFamily": FUENTE,
                              "minHeight": "100vh", "color": C_TEXTO}, children=[
@@ -378,7 +386,7 @@ app.layout = html.Div(style={"backgroundColor": C_FONDO, "padding": "28px", "fon
                  kpi("kpi-joyas", "Joyas ocultas", C_JOYA, sub_id="kpi-joyas-sub"), margen="16px"),
             fila(grafico("fig-box", "1 1 420px"), grafico("fig-valgen", "1.3 1 520px")),
             fila(grafico("fig-disp", "1 1 100%"), margen="8px"),
-            nota("Joya oculta: valoración ≥ 7,5, al menos 100 votos y popularidad bajo la mediana del catálogo. "
+            nota("Joya oculta: valoración ≥ 7,5, al menos 100 votos y popularidad bajo la mediana de su propio tipo (película o serie). "
                  "Valoración calculada solo con títulos que tienen votos."),
             html.Div([
                 html.Div("Joyas ocultas en la selección actual (clic en un encabezado para ordenar)",
@@ -420,7 +428,7 @@ app.layout = html.Div(style={"backgroundColor": C_FONDO, "padding": "28px", "fon
     html.Div("Limitaciones: los datos no incluyen comportamiento de usuarios (no miden retención ni "
              "engagement); hay 1.000 títulos por año, por lo que no se analiza la evolución del catálogo; "
              "la popularidad es un indicador de la fuente, no reproducciones reales.",
-             style={"fontSize": "11px", "color": C_SUAVE, "marginTop": "14px",
+             style={"fontSize": "12px", "color": C_SUAVE, "marginTop": "14px",
                     "borderTop": f"1px solid {C_BORDE}", "paddingTop": "10px"}),
 ])
 
@@ -521,4 +529,4 @@ def restablecer(_):
 
 
 if __name__ == "__main__":
-    app.run(debug=False)
+    app.run(host=os.environ.get("HOST", "127.0.0.1"), port=int(os.environ.get("PORT", 8050)), debug=False)

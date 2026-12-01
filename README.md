@@ -1,6 +1,6 @@
 # StreamView Analytics · Visual Analytics del catálogo
 
-**Asignatura:** ADY1104 Visualización de Datos · Duoc UC · Evaluación Parcial EP2
+**Asignatura:** ADY1104 Visualización de Datos · Duoc UC · Evaluación Parcial 3 (EP5 encargo y EP6 presentación)
 **Equipo:** Lucas Concha, Martín Villarroel y Natalia Hormazábal
 **Docente:** Jorge Castro · **Sección:** 002D
 
@@ -94,17 +94,17 @@ Los resultados se ordenan en tres mensajes para la Gerencia de Contenidos. Todas
 
 **El catálogo.** Tiene **31.991 títulos** (16.000 películas y 15.991 series) de 147 países y 83 idiomas. Está concentrado: el inglés está en el 44% de los títulos y Estados Unidos participa en el 34%. Drama y Comedia lideran el volumen en ambos formatos. Los géneros no son comparables entre tipos, porque cada uno usa su propia clasificación.
 
-**Mensaje 1. Las series son el formato mejor valorado y más popular.**
+**Mensaje 1. Las series tienen mejor valoración que las películas en los géneros que comparten.** La popularidad no se compara entre formatos, porque cada uno tiene su propia escala.
 
 | | Series | Películas |
 |---|---|---|
-| Popularidad mediana | 36,2 | 10,9 |
-| Valoración media | 7,02 | 6,31 |
+| Popularidad mediana (escala propia de cada formato) | 36,2 | 10,9 |
+| Valoración media (todo el catálogo) | 7,02 | 6,31 |
 | Títulos con nota 7 o más | 62% | 26% |
 
-En los siete géneros que ambos formatos comparten con al menos 100 títulos con votos (Animación, Comedia, Crimen, Documental, Drama, Familia y Misterio), las series tienen mayor valoración mediana. Japón, China y Corea del Sur concentran su catálogo en series (65%, 79% y 60% de sus títulos). Dentro de las series, Japón (7,36) y China (7,26) superan al promedio de 7,02, mientras que Corea del Sur (6,87) queda levemente bajo él.
+En los siete géneros que ambos formatos comparten con al menos 100 títulos con votos (Animación, Comedia, Crimen, Documental, Drama, Familia y Misterio), las series tienen mayor valoración mediana. Esta comparación se limita a esos géneros porque el catálogo de cada formato es distinto. Japón, China y Corea del Sur concentran su catálogo en series (65%, 79% y 60% de sus títulos). Dentro de las series, Japón (7,36) y China (7,26) superan al promedio de 7,02, mientras que Corea del Sur (6,87) queda levemente bajo él.
 
-**Mensaje 2. Popularidad no es calidad.** La correlación entre popularidad y valoración es de apenas **0,05**. Eso deja títulos con calidad escondida, a los que llamamos **joyas ocultas**: valoración de 7,5 o más, al menos 100 votos y popularidad bajo la mediana del catálogo (22,1). Son **692** (632 películas y 60 series). Los países principales con más joyas son Estados Unidos (200), Japón (85), Reino Unido (49) y Corea del Sur (43).
+**Mensaje 2. Popularidad no es calidad.** La correlación entre popularidad y valoración es de apenas **0,05**. Eso deja títulos con calidad escondida, a los que llamamos **joyas ocultas**: valoración de 7,5 o más, al menos 100 votos y popularidad bajo la mediana de su propio tipo (10,9 en películas y 36,2 en series). Son **586** (265 películas y 321 series). Los países principales con más joyas son Estados Unidos (170), Japón (120), Corea del Sur (58) y Reino Unido (43).
 
 **Mensaje 3. En películas, el retorno depende del género y del presupuesto.**
 
@@ -161,7 +161,7 @@ Construido con **Python, Dash y Plotly**. Tiene tres páginas, y cada una se aso
 | ¿El presupuesto cambia el retorno? | Barras por tramo | Compara tres categorías ordenadas, mostrando ROI, % que recupera y n |
 | ¿El presupuesto explica la recaudación? | Dispersión log-log con tendencia | La escala log hace legible un rango de varios órdenes de magnitud |
 
-**Criterios de diseño.** Usamos un código de color consistente (amarillo para películas, fucsia para series, verde para ROI, azul para ingresos y morado para joyas ocultas), títulos que comunican el hallazgo, mediana en lugar de promedio cuando hay asimetría, y notas visibles con las definiciones y límites de cada página.
+**Criterios de diseño.** Usamos un código de color consistente (dorado para películas, fucsia para series, verde para ROI, azul para ingresos y morado para joyas ocultas), títulos que comunican el hallazgo, mediana en lugar de promedio cuando hay asimetría, y notas visibles con las definiciones y límites de cada página. Todos los colores de datos tienen un contraste de al menos 3:1 sobre el fondo blanco (dorado de películas 3,64:1 y gris de la dispersión 3,78:1), y cada gráfico se puede descargar como PNG desde su barra de herramientas.
 
 **Qué dejamos fuera.** El gráfico de crecimiento acumulado, porque hay exactamente 1.000 títulos por año y la línea sería recta por construcción. La matriz de correlación y el gráfico de votos vs. popularidad se conservan en el notebook como análisis exploratorio.
 
@@ -179,7 +179,7 @@ Estas cifras salen de datos del catálogo, no de reproducciones reales. Por eso 
 
 | # | Decisión | Evidencia | Cómo se sigue en el panel |
 |---|---|---|---|
-| 1 | **Destacar y renovar las 692 joyas ocultas**, empezando por las 60 series. Es la decisión de menor riesgo, porque no exige comprar nada nuevo y puede probarse con una promoción medida | Valoración ≥ 7,5, ≥ 100 votos y popularidad bajo la mediana | Página 2: KPI y tabla de joyas |
+| 1 | **Destacar y renovar las 586 joyas ocultas**, empezando por las 321 series. Es la decisión de menor riesgo, porque no exige comprar nada nuevo y puede probarse con una promoción medida | Valoración ≥ 7,5, ≥ 100 votos y popularidad bajo la mediana de su tipo | Página 2: KPI y tabla de joyas |
 | 2 | **Reforzar series bien valoradas**, con foco en Japón y China. En Corea del Sur, elegir título a título | Series: 7,02 de valoración media y 62% con nota ≥ 7, frente a 6,31 y 26% en películas. Japón 7,36, China 7,26, Corea del Sur 6,87 | Páginas 1 y 2, con filtros de tipo y país |
 | 3 | **En películas, priorizar Animación, Familia y Comedia.** Usar Terror como complemento de retorno y no de calidad, y probar Documental con pocos títulos | ROI de 2,28x, 2,17x y 2,03x. Terror: 2,03x con valoración 5,8. Documental: 2,83x con n = 34 | Página 3, filtro de género |
 | 4 | **Definir presupuestos con criterio.** No asumir que lo barato rinde más y ser selectivos con las nuevas adquisiciones de Drama | Tramo alto: 2,21x y 77% recupera. Drama: 1,28x, aunque concentra más joyas (351), por lo que el problema es la selección y no el género | Página 3 y tabla de joyas |
@@ -239,3 +239,18 @@ python src/figuras_estaticas.py    # regenera images/ y data/processed/joyas_ocu
 ```
 
 Para rehacer la limpieza desde los datos originales, ejecutar `notebooks/Limpieza_DataSet_corregido.ipynb` (lee `data/raw/` y escribe `data/processed/`). `jupyter` viene incluido en `requirements.txt`.
+### Publicar el dashboard
+
+El proyecto incluye `Procfile` y `render.yaml` para publicarlo como servicio web (por ejemplo, en Render, plan gratuito):
+
+1. Subir esta carpeta a un repositorio de GitHub (incluida `data/processed/`).
+2. En Render: **New → Blueprint** (o **Web Service**) y elegir el repositorio. `render.yaml` define la instalación y el comando de inicio.
+3. Render entrega una URL pública `https://<nombre>.onrender.com`.
+
+Comando de inicio, por si se configura a mano:
+
+```bash
+gunicorn --chdir Dashboard Dashboard:server --workers 1 --timeout 120
+```
+
+En el plan gratuito el servicio se suspende tras un rato sin visitas y tarda cerca de un minuto en despertar: abrir la URL unos minutos antes de presentar.
